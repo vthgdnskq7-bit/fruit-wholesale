@@ -1,0 +1,109 @@
+<view class="container">
+  <!-- 轮播图 -->
+  <swiper class="banner-swiper" indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#4CAF50" autoplay circular>
+    <block wx:for="{{banners}}" wx:key="id">
+      <swiper-item>
+        <view class="banner-item">
+          <text class="banner-emoji">{{item.image}}</text>
+          <text class="banner-title">{{item.title}}</text>
+        </view>
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <!-- 今日特价 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-icon">🏷️</text>
+      <text class="section-title">今日特价</text>
+    </view>
+    <view class="fruit-grid">
+      <block wx:for="{{specialFruits}}" wx:key="id">
+        <view class="fruit-card">
+          <view class="fruit-image">{{item.image}}</view>
+          <view class="fruit-tag special-tag">特价</view>
+          <text class="fruit-name">{{item.name}}</text>
+          <text class="fruit-origin">📍 {{item.origin}}</text>
+          <view class="fruit-bottom">
+            <view class="price-box">
+              <text class="price-symbol">¥</text>
+              <text class="price-num">{{item.price}}</text>
+              <text class="price-unit">/{{item.unit}}</text>
+            </view>
+            <button class="add-btn" bindtap="addToCart" data-id="{{item.id}}" disabled="{{item.stock <= 0}}">
+              <text wx:if="{{item.stock > 0}}">+</text>
+              <text wx:else>缺货</text>
+            </button>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-icon">🔥</text>
+      <text class="section-title">热门推荐</text>
+    </view>
+    <view class="fruit-grid">
+      <block wx:for="{{hotFruits}}" wx:key="id">
+        <view class="fruit-card">
+          <view class="fruit-image">{{item.image}}</view>
+          <view class="fruit-tag hot-tag">热销</view>
+          <text class="fruit-name">{{item.name}}</text>
+          <text class="fruit-origin">📍 {{item.origin}}</text>
+          <view class="fruit-bottom">
+            <view class="price-box">
+              <text class="price-symbol">¥</text>
+              <text class="price-num">{{item.price}}</text>
+              <text class="price-unit">/{{item.unit}}</text>
+            </view>
+            <button class="add-btn" bindtap="addToCart" data-id="{{item.id}}" disabled="{{item.stock <= 0}}">
+              <text wx:if="{{item.stock > 0}}">+</text>
+              <text wx:else>缺货</text>
+            </button>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 产地直供 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-icon">🚚</text>
+      <text class="section-title">产地直供</text>
+    </view>
+    <view class="fruit-grid">
+      <block wx:for="{{directFruits}}" wx:key="id">
+        <view class="fruit-card">
+          <view class="fruit-image">{{item.image}}</view>
+          <view class="fruit-tag direct-tag">直供</view>
+          <text class="fruit-name">{{item.name}}</text>
+          <text class="fruit-origin">📍 {{item.origin}}</text>
+          <view class="fruit-bottom">
+            <view class="price-box">
+              <text class="price-symbol">¥</text>
+              <text class="price-num">{{item.price}}</text>
+              <text class="price-unit">/{{item.unit}}</text>
+            </view>
+            <button class="add-btn" bindtap="addToCart" data-id="{{item.id}}" disabled="{{item.stock <= 0}}">
+              <text wx:if="{{item.stock > 0}}">+</text>
+              <text wx:else>缺货</text>
+            </button>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 购物车底栏 -->
+  <view class="cart-bar" bindtap="goToOrder">
+    <view class="cart-left">
+      <text class="cart-icon">🛒</text>
+      <text class="cart-count" wx:if="{{cartCount > 0}}">{{cartCount}}</text>
+    </view>
+    <text class="cart-text">去下单</text>
+  </view>
+</view>

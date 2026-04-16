@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="header">
+    <text class="success-icon">✓</text>
+    <text class="success-text">下单成功</text>
+    <text class="sub-text">请添加商家微信以便发货</text>
+  </view>
+
+  <view class="card">
+    <view class="card-title">订单信息</view>
+    <view class="info-row">
+      <text class="label">订单号</text>
+      <text class="value">{{orderNo}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">收货人</text>
+      <text class="value">{{receiver.name}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">联系电话</text>
+      <text class="value">{{receiver.phone}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">商品清单</view>
+    <block wx:for="{{cart}}" wx:key="id">
+      <view class="product-item">
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-qty">x{{item.quantity}}{{item.unit}}</text>
+        <text class="product-price">¥{{item.subtotal}}</text>
+      </view>
+    </block>
+    <view class="total-row">
+      <text class="total-label">合计</text>
+      <text class="total-price">¥{{totalAmount}}</text>
+    </view>
+    <button class="copy-order-btn" bindtap="copyOrder">📋 一键复制订单清单</button>
+  </view>
+
+  <view class="wechat-card">
+    <view class="benefit-title">🎁 立即添加享特权</view>
+    <view class="benefit-list">
+      <view class="benefit-item">✓ 享受批发价</view>
+      <view class="benefit-item">✓ 每日特价优惠</view>
+      <view class="benefit-item">✓ 新客专属红包</view>
+    </view>
+    <view class="wechat-box">
+      <text class="wechat-label">微信号</text>
+      <text class="wechat-id">{{wechatId}}</text>
+    </view>
+    <button class="copy-btn" bindtap="copyWechat">一键复制微信号</button>
+    <text class="tip">复制后打开微信搜索添加好友</text>
+  </view>
+</view>

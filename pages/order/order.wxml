@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="section">
+    <view class="section-title">收货信息</view>
+    <view class="input-group">
+      <text class="label">收货人</text>
+      <input class="input" placeholder="请输入收货人姓名" value="{{receiverName}}" bindinput="inputName" />
+    </view>
+    <view class="input-group">
+      <text class="label">联系电话</text>
+      <input class="input" type="number" placeholder="请输入手机号" value="{{receiverPhone}}" bindinput="inputPhone" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">购物清单</view>
+    <block wx:for="{{cart}}" wx:key="id">
+      <view class="cart-item">
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-price">¥{{item.price}}/{{item.unit}}</text>
+        </view>
+        <view class="quantity-control">
+          <text class="qty-btn" bindtap="updateQuantity" data-id="{{item.id}}" data-type="minus">-</text>
+          <text class="qty-num">{{item.quantity}}</text>
+          <text class="qty-btn" bindtap="updateQuantity" data-id="{{item.id}}" data-type="add">+</text>
+        </view>
+        <text class="remove-btn" bindtap="removeItem" data-id="{{item.id}}">删除</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="total-bar">
+    <text class="total-label">合计:</text>
+    <text class="total-amount">¥{{totalAmount}}</text>
+    <button class="submit-btn" bindtap="goToConfirm">提交订单</button>
+  </view>
+</view>
